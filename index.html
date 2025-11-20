@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VoxSync - AI Voice Generator</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%2300EEFF'%3E%3Cpath d='M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z'/%3E%3C/svg%3E">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Top Bar -->
+    <div class="top-bar">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-md-6">
+                    <span class="top-text">Generate Realistic AI Voices</span>
+                </div>
+                <div class="col-md-6 text-end">
+                    <a href="#api" class="api-link">API Docs</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <nav class="navbar navbar-expand-lg">
+                <div class="navbar-brand">
+                    <div class="logo">
+                        <i class="fas fa-wave-square"></i>
+                        <span>VoxSync</span>
+                    </div>
+                </div>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="navbarNav">
+                    <ul class="navbar-nav ms-auto">
+                        <li class="nav-item">
+                            <a class="nav-link" href="#use-cases">Use Cases</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="#pricing">Pricing</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="#demo">Demo</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link login-btn" href="#login">Login</a>
+                        </li>
+                    </ul>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-6">
+                    <h1 class="hero-title">Give Your Content a Voice</h1>
+                    <p class="hero-subtitle">Transform text into natural, human-like speech with our advanced AI voice generation technology. Perfect for content creators, developers, and businesses.</p>
+                    <div class="hero-buttons">
+                        <button class="btn btn-primary">Start Free Trial</button>
+                        <button class="btn btn-outline">Watch Demo</button>
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <div class="audio-player-container">
+                        <h3>Voice Samples</h3>
+                        <div class="audio-player">
+                            <div class="voice-option active" data-voice="narrator">
+                                <div class="voice-info">
+                                    <span class="voice-name">Narrator</span>
+                                    <span class="voice-desc">Professional, clear delivery</span>
+                                </div>
+                                <button class="play-btn" data-audio="narrator">
+                                    <i class="fas fa-play"></i>
+                                </button>
+                            </div>
+                            <div class="voice-option" data-voice="young">
+                                <div class="voice-info">
+                                    <span class="voice-name">Young Adult</span>
+                                    <span class="voice-desc">Energetic and engaging</span>
+                                </div>
+                                <button class="play-btn" data-audio="young">
+                                    <i class="fas fa-play"></i>
+                                </button>
+                            </div>
+                            <div class="voice-option" data-voice="elderly">
+                                <div class="voice-info">
+                                    <span class="voice-name">Elderly</span>
+                                    <span class="voice-desc">Warm and experienced</span>
+                                </div>
+                                <button class="play-btn" data-audio="elderly">
+                                    <i class="fas fa-play"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="audio-controls">
+                            <div class="progress-bar">
+                                <div class="progress-fill"></div>
+                            </div>
+                            <div class="time-display">
+                                <span class="current-time">0:00</span>
+                                <span class="total-time">0:00</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Use Cases -->
+    <section id="use-cases" class="use-cases">
+        <div class="container">
+            <h2 class="section-title">Use Cases</h2>
+            <div class="row">
+                <div class="col-md-6 col-lg-3">
+                    <div class="use-case-card">
+                        <div class="use-case-icon">
+                            <i class="fas fa-book"></i>
+                        </div>
+                        <h4>Audiobooks</h4>
+                        <p>Create engaging audiobook narrations with natural-sounding voices that bring stories to life.</p>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-3">
+                    <div class="use-case-card">
+                        <div class="use-case-icon">
+                            <i class="fas fa-phone"></i>
+                        </div>
+                        <h4>IVR Systems</h4>
+                        <p>Enhance customer experience with professional voice prompts for interactive voice response systems.</p>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-3">
+                    <div class="use-case-card">
+                        <div class="use-case-icon">
+                            <i class="fas fa-gamepad"></i>
+                        </div>
+                        <h4>Video Games</h4>
+                        <p>Generate unique character voices and dialogue for immersive gaming experiences.</p>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-3">
+                    <div class="use-case-card">
+                        <div class="use-case-icon">
+                            <i class="fas fa-video"></i>
+                        </div>
+                        <h4>Content Creation</h4>
+                        <p>Add professional voiceovers to videos, podcasts, and multimedia content effortlessly.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features -->
+    <section class="features">
+        <div class="container">
+            <h2 class="section-title">Powerful Features</h2>
+            <div class="row">
+                <div class="col-md-4">
+                    <div class="feature-item">
+                        <div class="feature-icon">
+                            <i class="fas fa-heart"></i>
+                        </div>
+                        <h4>Emotion Control</h4>
+                        <p>Fine-tune voice emotions from happy and excited to serious and professional.</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="feature-item">
+                        <div class="feature-icon">
+                            <i class="fas fa-globe"></i>
+                        </div>
+                        <h4>Language Support</h4>
+                        <p>Generate voices in 50+ languages with native pronunciation and accents.</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="feature-item">
+                        <div class="feature-icon">
+                            <i class="fas fa-bolt"></i>
+                        </div>
+                        <h4>Real-Time Generation</h4>
+                        <p>Get instant voice generation with our optimized AI models and infrastructure.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pricing -->
+    <section id="pricing" class="pricing">
+        <div class="container">
+            <h2 class="section-title">Pricing Plans</h2>
+            <div class="row">
+                <div class="col-md-4">
+                    <div class="pricing-card">
+                        <h4>Starter</h4>
+                        <div class="price">$29<span>/month</span></div>
+                        <ul class="features-list">
+                            <li>10 hours of audio generation</li>
+                            <li>5 voice models</li>
+                            <li>Basic emotion control</li>
+                            <li>Email support</li>
+                        </ul>
+                        <button class="btn btn-outline">Get Started</button>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="pricing-card featured">
+                        <div class="badge">Most Popular</div>
+                        <h4>Professional</h4>
+                        <div class="price">$99<span>/month</span></div>
+                        <ul class="features-list">
+                            <li>50 hours of audio generation</li>
+                            <li>20 voice models</li>
+                            <li>Advanced emotion control</li>
+                            <li>Priority support</li>
+                            <li>API access</li>
+                        </ul>
+                        <button class="btn btn-primary">Get Started</button>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="pricing-card">
+                        <h4>Enterprise</h4>
+                        <div class="price">$299<span>/month</span></div>
+                        <ul class="features-list">
+                            <li>200 hours of audio generation</li>
+                            <li>Unlimited voice models</li>
+                            <li>Custom voice training</li>
+                            <li>24/7 phone support</li>
+                            <li>White-label solution</li>
+                        </ul>
+                        <button class="btn btn-outline">Contact Sales</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- API Showcase -->
+    <section id="api" class="api-showcase">
+        <div class="container">
+            <h2 class="section-title">API Integration</h2>
+            <div class="row">
+                <div class="col-lg-6">
+                    <h4>Simple Integration</h4>
+                    <p>Get started with our REST API in minutes. Generate voices with just a few lines of code.</p>
+                    <div class="code-block">
+                        <pre><code>import requests
+
+response = requests.post(
+    'https://api.voxsync.com/v1/voices/generate',
+    headers={'Authorization': 'Bearer YOUR_API_KEY'},
+    json={
+        'text': 'Hello, world!',
+        'voice_id': 'narrator_001',
+        'emotion': 'neutral'
+    }
+)
+
+audio_url = response.json()['audio_url']</code></pre>
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <h4>JavaScript SDK</h4>
+                    <p>Use our JavaScript SDK for seamless integration in web applications.</p>
+                    <div class="code-block">
+                        <pre><code>import VoxSync from 'voxsync-js';
+
+const client = new VoxSync('YOUR_API_KEY');
+
+const audio = await client.generateVoice({
+    text: 'Welcome to VoxSync!',
+    voice: 'young_adult',
+    emotion: 'excited'
+});
+
+audio.play();</code></pre>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="faq">
+        <div class="container">
+            <h2 class="section-title">Frequently Asked Questions</h2>
+            <div class="accordion" id="faqAccordion">
+                <div class="accordion-item">
+                    <h2 class="accordion-header">
+                        <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#faq1">
+                            How accurate are the AI-generated voices?
+                        </button>
+                    </h2>
+                    <div id="faq1" class="accordion-collapse collapse show" data-bs-parent="#faqAccordion">
+                        <div class="accordion-body">
+                            Our AI voices achieve 95%+ naturalness scores in independent evaluations. They're virtually indistinguishable from human speech in most applications.
+                        </div>
+                    </div>
+                </div>
+                <div class="accordion-item">
+                    <h2 class="accordion-header">
+                        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq2">
+                            Can I create custom voices?
+                        </button>
+                    </h2>
+                    <div id="faq2" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                        <div class="accordion-body">
+                            Yes! Our Enterprise plan includes custom voice training. You can upload voice samples to create unique, branded voices for your organization.
+                        </div>
+                    </div>
+                </div>
+                <div class="accordion-item">
+                    <h2 class="accordion-header">
+                        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq3">
+                            What file formats do you support?
+                        </button>
+                    </h2>
+                    <div id="faq3" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                        <div class="accordion-body">
+                            We support MP3, WAV, and OGG output formats. Input text can be plain text, SSML, or uploaded as TXT files.
+                        </div>
+                    </div>
+                </div>
+                <div class="accordion-item">
+                    <h2 class="accordion-header">
+                        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq4">
+                            Is there a free trial available?
+                        </button>
+                    </h2>
+                    <div id="faq4" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                        <div class="accordion-body">
+                            Yes! We offer a 14-day free trial with 2 hours of audio generation to test our platform and find the perfect voice for your needs.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-4">
+                    <div class="footer-brand">
+                        <div class="logo">
+                            <i class="fas fa-wave-square"></i>
+                            <span>VoxSync</span>
+                        </div>
+                        <p>Transform text into natural, human-like speech with advanced AI technology.</p>
+                    </div>
+                </div>
+                <div class="col-md-2">
+                    <h5>Product</h5>
+                    <ul>
+                        <li><a href="#features">Features</a></li>
+                        <li><a href="#pricing">Pricing</a></li>
+                        <li><a href="#api">API</a></li>
+                        <li><a href="#demo">Demo</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-2">
+                    <h5>Resources</h5>
+                    <ul>
+                        <li><a href="#docs">Documentation</a></li>
+                        <li><a href="#tutorials">Tutorials</a></li>
+                        <li><a href="#blog">Blog</a></li>
+                        <li><a href="#support">Support</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-2">
+                    <h5>Company</h5>
+                    <ul>
+                        <li><a href="#about">About</a></li>
+                        <li><a href="#careers">Careers</a></li>
+                        <li><a href="#contact">Contact</a></li>
+                        <li><a href="#privacy">Privacy</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-2">
+                    <h5>Connect</h5>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-linkedin"></i></a>
+                        <a href="#"><i class="fab fa-github"></i></a>
+                        <a href="#"><i class="fab fa-discord"></i></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bottom Bar -->
+    <div class="bottom-bar">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-md-6">
+                    <p>&copy; 2025 VoxSync. All rights reserved.</p>
+                </div>
+                <div class="col-md-6 text-end">
+                    <p>Developed by <a href="https://RiverTheme.com" target="_blank">RiverTheme</a></p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
